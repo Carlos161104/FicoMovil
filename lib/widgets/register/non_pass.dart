@@ -49,7 +49,7 @@ class _NonPassState extends State<NonPass> {
                       fontFamily: 'Roboto',
                       fontWeight: FontWeight.bold,
                       fontSize: 30,
-                      color: Colors.blueAccent,
+                      color: Color(0xFF123E6B),
                     ),
                   ),
                   const Text(
@@ -58,7 +58,7 @@ class _NonPassState extends State<NonPass> {
                     style: TextStyle(
                       fontFamily: 'Roboto',
                       fontSize: 15,
-                      color: Colors.lightBlueAccent,
+                      color: Color(0xFF6E8BA6),
                     ),
                   ),
 
@@ -85,14 +85,14 @@ class _NonPassState extends State<NonPass> {
                       );
                     },
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.blueAccent,
+                      backgroundColor: const Color(0xFF1B8FAF), // Color teal
                       padding: const EdgeInsets.symmetric(
                         horizontal: 40,
                         vertical: 15,
                       ),
                       minimumSize: const Size(double.infinity, 50),
                       shape: const RoundedRectangleBorder(
-                        borderRadius: BorderRadius.all(Radius.circular(5)),
+                        borderRadius: BorderRadius.all(Radius.circular(15)),
                       ),
                     ),
                     child: const Text(

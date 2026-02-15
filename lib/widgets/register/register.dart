@@ -56,14 +56,14 @@ class _RegisterState extends State<Register> {
                     fontFamily: 'Roboto',
                     fontSize: 30,
                     fontWeight: FontWeight.bold,
-                    color: Colors.blueAccent,
+                    color: Color(0xFF123E6B),
                   ),
                 ),
 
                 const Text(
                   'Únete a FiCo y comienza a gestionar tus gastos.',
                   textAlign: TextAlign.center,
-                  style: TextStyle(fontSize: 15, color: Colors.lightBlueAccent),
+                  style: TextStyle(fontSize: 15, color: Color(0xFF6E8BA6)),
                 ),
 
                 Formulario(
@@ -107,8 +107,15 @@ class _RegisterState extends State<Register> {
                     debugPrint("Terminos: $aceptaTerminos");
                   },
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.blueAccent,
+                    backgroundColor: const Color(0xFF1B8FAF), // Color teal
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 40,
+                      vertical: 15,
+                    ),
                     minimumSize: const Size(double.infinity, 50),
+                    shape: const RoundedRectangleBorder(
+                      borderRadius: BorderRadius.all(Radius.circular(15)),
+                    ),
                   ),
                   child: const Text(
                     'Crear cuenta',
@@ -122,7 +129,13 @@ class _RegisterState extends State<Register> {
                     const Text('¿Ya tienes una cuenta?'),
                     TextButton(
                       onPressed: () => Navigator.pop(context),
-                      child: const Text('Inicia sesión'),
+                      child: const Text(
+                        'Ingresar',
+                        style: TextStyle(
+                          color: Color(0xFF123E6B),
+                          fontFamily: 'Roboto',
+                        ),
+                      ),
                     ),
                   ],
                 ),

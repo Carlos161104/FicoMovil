@@ -1,3 +1,4 @@
+import 'package:fico_uno/widgets/register/recuperacion_pass2.dart';
 import 'package:flutter/material.dart';
 
 class RecuperacionPassCode extends StatefulWidget {
@@ -49,7 +50,7 @@ class _RecuperacionPassCodeState extends State<RecuperacionPassCode> {
                       fontFamily: 'Roboto',
                       fontWeight: FontWeight.bold,
                       fontSize: 30,
-                      color: Colors.blueAccent,
+                      color: Color(0xFF123E6B),
                     ),
                   ),
                   const Text(
@@ -58,7 +59,7 @@ class _RecuperacionPassCodeState extends State<RecuperacionPassCode> {
                     style: TextStyle(
                       fontFamily: 'Roboto',
                       fontSize: 15,
-                      color: Colors.lightBlueAccent,
+                      color: Color(0xFF6E8BA6),
                     ),
                   ),
 
@@ -89,11 +90,23 @@ class _RecuperacionPassCodeState extends State<RecuperacionPassCode> {
                   ElevatedButton(
                     onPressed: () {
                       debugPrint('$codigoController');
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => const RecuperacionPass2(),
+                        ),
+                      );
                     },
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.blueAccent,
+                      backgroundColor: const Color(0xFF1B8FAF), // Color teal
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 40,
+                        vertical: 15,
+                      ),
                       minimumSize: const Size(double.infinity, 50),
-                      padding: const EdgeInsets.symmetric(vertical: 15),
+                      shape: const RoundedRectangleBorder(
+                        borderRadius: BorderRadius.all(Radius.circular(15)),
+                      ),
                     ),
                     child: const Text(
                       'Siguiente',
@@ -107,16 +120,19 @@ class _RecuperacionPassCodeState extends State<RecuperacionPassCode> {
                   Column(
                     children: [
                       Text('¿No recibiste el código?'),
-                      TextButton(
+                      ElevatedButton(
                         onPressed: () {
                           debugPrint('$codigoController');
                         },
-                        style: TextButton.styleFrom(
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: Colors.white,
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 40,
+                            vertical: 15,
+                          ),
                           minimumSize: const Size(double.infinity, 50),
-                          padding: const EdgeInsets.symmetric(vertical: 12),
-                          elevation: 2,
-                          side: const BorderSide(
-                            color: Color.fromARGB(251, 148, 147, 147),
+                          shape: const RoundedRectangleBorder(
+                            borderRadius: BorderRadius.all(Radius.circular(5)),
                           ),
                         ),
                         child: const Text(

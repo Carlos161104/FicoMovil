@@ -1,3 +1,4 @@
+import 'package:fico_uno/widgets/dashboard/main_dashboard.dart';
 import 'package:fico_uno/widgets/register/non_pass.dart';
 import 'package:fico_uno/widgets/register/register.dart';
 import 'package:flutter/material.dart';
@@ -51,13 +52,13 @@ class _LoginState extends State<Login> {
                   style: TextStyle(
                     fontSize: 30,
                     fontWeight: FontWeight.bold,
-                    color: Colors.blueAccent,
+                    color: Color(0xFF123E6B),
                   ),
                 ),
 
                 const Text(
                   'Ingrese los datos que se solicitan',
-                  style: TextStyle(fontSize: 15, color: Colors.lightBlueAccent),
+                  style: TextStyle(fontSize: 15, color: Color(0xFF6E8BA6)),
                 ),
 
                 Formulario(
@@ -81,17 +82,26 @@ class _LoginState extends State<Login> {
                     debugPrint("Password: $password");
                     debugPrint("RememberMe: $rememberMe");
 
-                    // Aquí puedes llamar tu API
-                    // login(email, password);
+                    Navigator.pushReplacement(
+                      context,
+                      MaterialPageRoute(builder: (_) => MainDashboard()),
+                    );
                   },
 
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.blueAccent,
+                    backgroundColor: const Color(0xFF1B8FAF), // Color teal
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 40,
+                      vertical: 15,
+                    ),
                     minimumSize: const Size(double.infinity, 50),
+                    shape: const RoundedRectangleBorder(
+                      borderRadius: BorderRadius.all(Radius.circular(15)),
+                    ),
                   ),
 
                   child: const Text(
-                    'Login',
+                    'Ingresar',
                     style: TextStyle(color: Colors.white),
                   ),
                 ),
@@ -133,7 +143,10 @@ class _LoginState extends State<Login> {
             );
           },
 
-          child: const Text('¿Olvido su contraseña?'),
+          child: const Text(
+            '¿Olvido su contraseña?',
+            style: TextStyle(color: Color(0xFF123E6B), fontFamily: 'Roboto'),
+          ),
         ),
       ],
     );
@@ -164,12 +177,17 @@ class _LoginState extends State<Login> {
       children: [
         Image.asset('assets/images/ficologo.webp', width: 150, height: 150),
 
-        const Text(
-          'Fico',
-          style: TextStyle(
-            fontSize: 24,
-            fontWeight: FontWeight.bold,
-            color: Colors.blueAccent,
+        RichText(
+          text: TextSpan(
+            text: 'F',
+            style: TextStyle(
+              fontSize: 24,
+              fontWeight: FontWeight.bold,
+              color: Color(0xFF1B8FAF),
+            ),
+            children: [
+              TextSpan(text: 'iCo', style: TextStyle(color: Color(0xFF123E6B))),
+            ],
           ),
         ),
 
