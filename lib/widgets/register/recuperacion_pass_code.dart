@@ -2,7 +2,9 @@ import 'package:fico_uno/widgets/register/recuperacion_pass2.dart';
 import 'package:flutter/material.dart';
 
 class RecuperacionPassCode extends StatefulWidget {
-  const RecuperacionPassCode({super.key});
+  final String gmail;
+
+  const RecuperacionPassCode({super.key, required this.gmail});
 
   @override
   State<RecuperacionPassCode> createState() => _RecuperacionPassCodeState();
@@ -93,7 +95,9 @@ class _RecuperacionPassCodeState extends State<RecuperacionPassCode> {
                       Navigator.push(
                         context,
                         MaterialPageRoute(
-                          builder: (context) => const RecuperacionPass2(),
+                          builder:
+                              (context) =>
+                                  RecuperacionPass2(gmail: widget.gmail),
                         ),
                       );
                     },

@@ -74,15 +74,28 @@ class _NonPassState extends State<NonPass> {
 
                   ElevatedButton(
                     onPressed: () {
-                      // Ejemplo de uso del valor
-                      debugPrint("Correo ingresado: $correoElectronico");
-
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) => const RecuperacionPassCode(),
-                        ),
-                      );
+                      if (correoElectronico.isEmpty) {
+                        // Mostrar un mensaje de error si el correo está vacío
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          const SnackBar(
+                            content: Text(
+                              'Por favor, ingrese su correo electrónico.',
+                            ),
+                          ),
+                        );
+                        return;
+                      } else {
+                        debugPrint("Correo ingresado: $correoElectronico");
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder:
+                                (context) => RecuperacionPassCode(
+                                  gmail: correoElectronico,
+                                ),
+                          ),
+                        );
+                      }
                     },
                     style: ElevatedButton.styleFrom(
                       backgroundColor: const Color(0xFF1B8FAF), // Color teal

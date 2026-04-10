@@ -1,7 +1,12 @@
+import 'package:fico_uno/controllers/account_repository.dart';
+import 'package:fico_uno/models/account_model.dart';
 import 'package:flutter/material.dart';
+import 'package:http/http.dart' as http;
 
 class RecuperacionPass2 extends StatefulWidget {
-  const RecuperacionPass2({super.key});
+  final String gmail;
+
+  const RecuperacionPass2({super.key, required this.gmail});
 
   @override
   State<RecuperacionPass2> createState() => _RecuperacionPass2State();
@@ -10,6 +15,13 @@ class RecuperacionPass2 extends StatefulWidget {
 class _RecuperacionPass2State extends State<RecuperacionPass2> {
   String password = "";
   String confirmPassword = "";
+  late String gmail;
+
+  @override
+  void initState() {
+    super.initState();
+    gmail = widget.gmail;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -59,9 +71,42 @@ class _RecuperacionPass2State extends State<RecuperacionPass2> {
                   ),
                   form(),
                   ElevatedButton(
-                    onPressed: () {
-                      debugPrint('Nueva contraseña: $password');
-                      debugPrint('Confirmar contraseña: $confirmPassword');
+                    onPressed: () async {
+                      if (password != confirmPassword ||
+                          password.isEmpty ||
+                          confirmPassword.isEmpty) {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(
+                            content: Text('Las contraseñas no coinciden'),
+                            backgroundColor: Colors.red,
+                          ),
+                        );
+                        return;
+                      } else {
+                        final data = AccountUpdate(password: password);
+
+                        final repository = AccountRepository(http.Client());
+                        bool success = await repository.updateAccount(4, data);
+
+                        if (success) {
+                          // Enviar al login
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            const SnackBar(
+                              content: Text(
+                                'Contraseña actualizada exitosamente. Por favor, inicia sesión con tu nueva contraseña.',
+                              ),
+                            ),
+                          );
+                        } else {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            const SnackBar(
+                              content: Text(
+                                'Error al actualizar la contraseña. Por favor, inténtalo de nuevo.',
+                              ),
+                            ),
+                          );
+                        }
+                      }
                     },
                     style: ElevatedButton.styleFrom(
                       backgroundColor: const Color(0xFF1B8FAF), // Color teal
@@ -75,7 +120,7 @@ class _RecuperacionPass2State extends State<RecuperacionPass2> {
                       ),
                     ),
                     child: const Text(
-                      'Siguiente',
+                      'Confirmar',
                       style: TextStyle(
                         color: Colors.white,
                         fontSize: 18,

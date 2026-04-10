@@ -1,4 +1,7 @@
+import 'package:fico_uno/controllers/account_repository.dart';
+import 'package:fico_uno/models/account_model.dart';
 import 'package:flutter/material.dart';
+import 'package:http/http.dart' as http;
 
 class Register extends StatefulWidget {
   const Register({super.key});
@@ -97,17 +100,70 @@ class _RegisterState extends State<Register> {
                 ),
 
                 ElevatedButton(
-                  onPressed: () {
-                    debugPrint("Nombre: $nombre");
-                    debugPrint("Apellido: $apellido");
-                    debugPrint("Email: $email");
-                    debugPrint("Empresa: $empresa");
-                    debugPrint("Password: $password");
-                    debugPrint("ConfirmPassword: $confirmPassword");
-                    debugPrint("Terminos: $aceptaTerminos");
+                  onPressed: () async {
+                    // Validaciones básicas
+                    if (nombre.isEmpty || email.isEmpty || password.isEmpty) {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(
+                          content: Text('Por favor complete todos los campos.'),
+                        ),
+                      );
+                      return;
+                    }
+
+                    if (password != confirmPassword) {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(
+                          content: Text('Las contraseñas no coinciden.'),
+                        ),
+                      );
+                      return;
+                    }
+
+                    if (!aceptaTerminos) {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(
+                          content: Text(
+                            'Debe aceptar los términos y condiciones.',
+                          ),
+                        ),
+                      );
+                      return;
+                    }
+
+                    // Combinar nombre y apellido en el campo "name"
+                    final fullName = '$nombre $apellido'.trim();
+
+                    final data = RegisterRequest(
+                      name: fullName,
+                      email: email,
+                      password: password,
+                    );
+
+                    final repository = AccountRepository(http.Client());
+                    final success = await repository.registerAccount(data);
+
+                    if (success) {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(
+                          content: Text('¡Cuenta creada exitosamente!'),
+                          backgroundColor: Colors.green,
+                        ),
+                      );
+                      Navigator.pop(context); // Regresa al login
+                    } else {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(
+                          content: Text(
+                            'Error al crear la cuenta. Intente de nuevo.',
+                          ),
+                          backgroundColor: Colors.red,
+                        ),
+                      );
+                    }
                   },
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF1B8FAF), // Color teal
+                    backgroundColor: const Color(0xFF1B8FAF),
                     padding: const EdgeInsets.symmetric(
                       horizontal: 40,
                       vertical: 15,

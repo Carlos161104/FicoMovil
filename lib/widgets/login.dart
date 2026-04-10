@@ -1,7 +1,11 @@
+import 'dart:convert';
+
+import 'package:fico_uno/controllers/account_repository.dart';
 import 'package:fico_uno/widgets/dashboard/main_dashboard.dart';
 import 'package:fico_uno/widgets/register/non_pass.dart';
 import 'package:fico_uno/widgets/register/register.dart';
 import 'package:flutter/material.dart';
+import 'package:http/http.dart' as http;
 
 class Login extends StatefulWidget {
   const Login({super.key});
@@ -77,15 +81,37 @@ class _LoginState extends State<Login> {
                 rememberme(context),
 
                 ElevatedButton(
-                  onPressed: () {
+                  onPressed: () async {
                     debugPrint("Email: $email");
                     debugPrint("Password: $password");
                     debugPrint("RememberMe: $rememberMe");
 
-                    Navigator.pushReplacement(
-                      context,
-                      MaterialPageRoute(builder: (_) => MainDashboard()),
+                    final repository = AccountRepository(http.Client());
+                    final success = await repository.loginAccount(
+                      email,
+                      password,
                     );
+                    if (success.statusCode == 200) {
+                      Navigator.pushReplacement(
+                        context,
+                        MaterialPageRoute(
+                          builder:
+                              (_) => MainDashboard(
+                                id: int.parse(
+                                  jsonDecode(success.body)['id'].toString(),
+                                ),
+                              ),
+                        ),
+                      );
+                    } else {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(
+                          content: Text(
+                            'Error al iniciar sesión. Verifique sus credenciales.',
+                          ),
+                        ),
+                      );
+                    }
                   },
 
                   style: ElevatedButton.styleFrom(
